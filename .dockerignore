@@ -1,0 +1,8 @@
+.gradle/
+build/
+ms-product-stock/.gradle/
+ms-product-stock/build/
+.git/
+.idea/
+*.iml
+HELP.md

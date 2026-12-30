@@ -1,0 +1,22 @@
+services:
+  ms-products:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ms-products
+    ports:
+      - "8080:8080"
+    environment:
+      EXPIRATION_SCAN_DELAY_MS: ${EXPIRATION_SCAN_DELAY_MS:-60000}
+
+  ms-product-stock:
+    build:
+      context: ./ms-product-stock
+      dockerfile: Dockerfile
+    container_name: ms-product-stock
+    ports:
+      - "8081:8081"
+    environment:
+      PRODUCTS_SERVICE_BASE_URL: http://ms-products:8080
+    depends_on:
+      - ms-products
