@@ -13,3 +13,7 @@ spring:
       mode: always
       schema-locations: classpath:schema.sql
       data-locations: classpath:data.sql
+
+app:
+  expiration-scan:
+    delay-ms: ${EXPIRATION_SCAN_DELAY_MS:60000}
