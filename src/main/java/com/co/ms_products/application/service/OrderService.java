@@ -1,6 +1,7 @@
 package com.co.ms_products.application.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.co.ms_products.domain.model.OrderResult;
 import com.co.ms_products.domain.model.exceptions.ProductNotFoundException;
@@ -22,6 +23,7 @@ public class OrderService implements PlaceOrderUseCase {
     }
 
     @Override
+    @Transactional
     public Mono<OrderResult> placeOrder(Long productId, Integer requestedQuantity) {
         return productRepositoryPort.findById(productId)
                 .switchIfEmpty(Mono.error(new ProductNotFoundException(productId)))

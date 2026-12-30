@@ -3,6 +3,7 @@ package com.co.ms_products.application.service;
 import java.time.LocalDate;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.co.ms_products.domain.model.Product;
 import com.co.ms_products.domain.model.exceptions.ProductNotFoundException;
@@ -24,6 +25,7 @@ public class ProductExpirationUpdateService implements UpdateProductExpirationUs
     }
 
     @Override
+    @Transactional
     public Mono<Product> updateExpiration(Long productId, LocalDate newExpirationDate) {
         return productRepositoryPort.findById(productId)
                 .switchIfEmpty(Mono.error(new ProductNotFoundException(productId)))

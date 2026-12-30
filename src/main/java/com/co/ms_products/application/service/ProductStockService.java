@@ -1,6 +1,7 @@
 package com.co.ms_products.application.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.co.ms_products.domain.model.Product;
 import com.co.ms_products.domain.model.exceptions.ProductNotFoundException;
@@ -19,6 +20,7 @@ public class ProductStockService implements UpdateProductStockUseCase {
     }
 
     @Override
+    @Transactional
     public Mono<Product> updateStock(Long productId, Integer newQuantity) {
         return productRepositoryPort.findById(productId)
                 .switchIfEmpty(Mono.error(new ProductNotFoundException(productId)))
