@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ms-product-stock
+
+products:
+  service:
+    base-url: ${PRODUCTS_SERVICE_BASE_URL:http://localhost:8080}
