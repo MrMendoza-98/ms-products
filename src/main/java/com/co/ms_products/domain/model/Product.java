@@ -83,4 +83,20 @@ public record Product(
         }
         return new Product(id, name, description, price, newExpirationDate, status, stockQuantity);
     }
+
+    public Product applyExpirationUpdate(LocalDate newExpirationDate, LocalDate today) {
+        Product withNewDate = updateExpirationDate(newExpirationDate);
+        if (withNewDate.isExpired(today)) {
+            return new Product(
+                    withNewDate.id(),
+                    withNewDate.name(),
+                    withNewDate.description(),
+                    withNewDate.price(),
+                    withNewDate.expirationDate(),
+                    ProductStatusEnum.INACTIVE,
+                    withNewDate.stockQuantity()
+            );
+        }
+        return withNewDate;
+    }
 }
